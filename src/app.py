@@ -19,10 +19,13 @@ def ui(image: ImageFile):
 
     input_text = st.text_area("Введите текст на целевом языке:", "") 
 
-    if input_text and lang_detector: 
-        with st.spinner('Анализируем данные...'): 
-            result = detect_language(lang_detector=lang_detector, text=input_text)
-            st.success('Анализ завершен!') 
+    if st.button('Определить язык'):
+        if input_text and lang_detector:
+            with st.spinner('Анализируем данные...'):
+                result = detect_language(lang_detector=lang_detector, text=input_text)
+                st.success('Анализ завершен!')
 
-        st.subheader("Обнаруженный язык") 
-        st.dataframe(result)
+            st.subheader("Обнаруженный язык")
+            st.dataframe(result)
+        else:
+            st.warning("Пожалуйста, введите текст для анализа.")
