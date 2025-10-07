@@ -9,8 +9,12 @@ def ui(image: ImageFile):
     st.title('Классификация языка по тексту')  
     st.write("Авторы: Алёшкин Александр и Вологин Никита")    
 
+    @st.cache_resource
+    def load_model():
+        return ini()
+
     with st.spinner('Инициализация пайплайна...'): 
-        lang_detector = ini()
+        lang_detector = load_model()
         st.success('Инициализация завершена!') 
 
     input_text = st.text_area("Введите текст на целевом языке:", "") 
