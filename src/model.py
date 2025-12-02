@@ -10,10 +10,19 @@ def make_pipeline(task: str, model_name: str):
     
     return lang_detector
 
-def detect_language(lang_detector: TextClassificationPipeline,  text: str) -> dict:
+def detect_language(lang_detector: TextClassificationPipeline,  text: str, response_type=pd.DataFrame):
     try:
         result = lang_detector(text)[0]
     except Exception as e:
         raise e
-    print(result)
-    return pd.DataFrame({'Метка языка': [result['label']], 'Уверенность': [round(result['score'], 2)]})
+    
+    if(response_type==pd.DataFrame):
+        return pd.DataFrame({'Метка языка': [result['label']], 'Уверенность': [round(result['score'], 2)]})
+    
+    return result
+
+def ini():
+    task = "text-classification"
+    model_name = "papluca/xlm-roberta-base-language-detection"
+    lang_detector = make_pipeline(task, model_name)
+    return lang_detector

@@ -1,8 +1,7 @@
 import streamlit as st
 from PIL.ImageFile import ImageFile
 
-from ini import ini
-from model import detect_language
+from model import detect_language, ini
 
 def ui(image: ImageFile):
     st.image(image)
